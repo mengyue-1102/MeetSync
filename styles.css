@@ -3,3 +3,18 @@
 @media(max-width:1100px){.main-area{padding:0 28px}.sidebar{width:220px}.main-area{margin-left:220px}.explore-layout{grid-template-columns:minmax(0,1fr) 220px}.participant-grid{grid-template-columns:1fr}.privacy-card{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.privacy-card .card-heading,.privacy-preview{grid-column:1/-1}}
 @media(max-width:800px){.sidebar{width:70px;padding:20px 9px}.brand{padding:0 8px 35px;font-size:0}.brand-mark{font-size:18px}.workspace-label,.nav-link:not(.active){font-size:0}.nav-link{justify-content:center;padding:12px 5px;font-size:0}.nav-link>span{font-size:19px}.nav-count,.sidebar-bottom .help-card,.profile-mini span:not(.avatar){display:none}.profile-mini{justify-content:center}.main-area{margin-left:70px;padding:0 20px}.explore-layout{grid-template-columns:1fr}.filter-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel-title,.privacy-note{grid-column:1/-1}.range-control{margin:0}.activity-grid,.activity-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.main-area{padding:0 14px}.topbar{height:60px}.page{padding-top:25px}.welcome-row,.page-heading{align-items:flex-start;flex-direction:column}.welcome-row .primary-button{width:100%}h1,.page-heading h1{font-size:25px}.hero-panel{min-height:300px}.hero-copy{width:100%;padding:25px}.hero-art{opacity:.35;width:60%}.category-grid{grid-template-columns:repeat(2,1fr)}.activity-grid,.activity-grid.compact{grid-template-columns:1fr 1fr;gap:9px}.activity-image{height:95px}.activity-body{padding:10px}.activity-details{gap:6px}.explore-layout{gap:13px}.filter-panel{grid-template-columns:1fr}.privacy-note,.panel-title{grid-column:auto}.plot{margin-left:25px;margin-right:5px;height:230px}.axis-y{left:0}.week-grid{grid-template-columns:48px repeat(7,minmax(0,1fr));gap:4px}.availability-cell{height:34px}.time-label{font-size:8px}.day-head{font-size:8px}.legend{gap:9px}.privacy-card{display:block}.notification-card{align-items:flex-start;gap:12px;flex-direction:column}.footer{gap:10px;flex-wrap:wrap}.footer a{margin-left:0}.message-item time{display:none}}
+.leave-button {
+  background: #fff;
+  color: #d9534f;
+  border: 1px solid #e5b8b6;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.leave-button:hover {
+  background: #fff1f0;
+  border-color: #d9534f;
+}
