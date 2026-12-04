@@ -1,0 +1,2 @@
+# MeetSync
+MeetSync Activity Platform
