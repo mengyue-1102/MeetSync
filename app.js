@@ -7,7 +7,9 @@ const activities=[
 {id:"sports",title:"Friendly Basketball",category:"Outdoor",emoji:"🏀",scene:"scene-sports",cost:0,distance:1.5,energy:3,hours:2,date:"Wed, Oct 15",time:"4:00 PM – 6:00 PM",attendees:"8 / 10",rating:"4.6",description:"A casual pick-up game. All skill levels are welcome — just bring water and energy.",location:"University Sports Court",organizer:"Ethan Wu"}
 ];
 let saved=new Set(JSON.parse(localStorage.getItem("meetsync-saved")||"[]"));
-let joined=new Set(["dinner"]);
+let joined = new Set(
+  JSON.parse(localStorage.getItem("meetsync-joined") || '["dinner"]')
+);
 let currentFilter="All";let activityTab="joined";let selectedStatuses={};
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
@@ -19,8 +21,27 @@ function renderExplore(){const budget=+$(" #budget-range".trim()).value,dist=+$(
 function renderMine(){const list=activityTab==="saved"?activities.filter(a=>saved.has(a.id)):activities.filter(a=>joined.has(a.id));$("#my-activities").innerHTML=list.length?list.map(card).join(""):`<div class="empty-state"><strong>${activityTab==="saved"?"No saved ideas yet.":"No joined activities yet."}</strong><p>Explore activities and save the ones that catch your eye.</p><button class="text-button" data-page="explore">Explore activities →</button></div>`;$("#saved-count").textContent=saved.size;$("#saved-tab-count").textContent=saved.size}
 function renderAll(){renderHome();renderExplore();renderMine()}
 function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);localStorage.setItem("meetsync-saved",JSON.stringify([...saved]));renderAll();toast(saved.has(id)?"Added to your saved ideas":"Removed from saved ideas")}
-function openDetail(id){const a=activities.find(x=>x.id===id);if(!a)return;$("#modal-content").innerHTML=`<div class="modal-content-image ${a.scene}">${a.emoji}</div><div class="modal-body"><span class="tag">${a.category}</span><h2 style="margin-top:10px">${a.title}</h2><p>${a.description}</p><div class="modal-stats"><span>◷ ${a.date} · ${a.time}</span><span>¥${a.cost.toLocaleString()}</span></div><p style="margin-top:14px">⌖ ${a.location}<br>◎ ${a.attendees} participants · Hosted by ${a.organizer}<br>★ ${a.rating} participant rating</p><div class="modal-actions"><button class="outline-button" data-save="${a.id}">${saved.has(a.id)?"♥ Saved":"♡ Save idea"}</button><button class="primary-button" data-join="${a.id}">${joined.has(a.id)?"Joined ✓":"Join activity →"}</button></div></div>`;$("#modal").classList.add("open")}
-document.addEventListener("click",e=>{const s=e.target.closest("[data-save]");if(s){e.stopPropagation();save(s.dataset.save);if($("#modal").classList.contains("open"))openDetail(s.dataset.save)}const d=e.target.closest("[data-detail]");if(d)openDetail(d.dataset.detail);const j=e.target.closest("[data-join]");if(j){joined.add(j.dataset.join);$("#modal").classList.remove("open");renderMine();toast("You're on the list! Activity joined.")}const p=e.target.closest("[data-category]");if(p){currentFilter=p.dataset.category;setFilterButtons();navigate("explore");renderExplore()}const point=e.target.closest("[data-activity]");if(point){$$(".plot-point").forEach(x=>x.classList.remove("selected"));point.classList.add("selected");openDetail(point.dataset.activity)}});
+function openDetail(id){const a=activities.find(x=>x.id===id);if(!a)return;$("#modal-content").innerHTML=`<div class="modal-content-image ${a.scene}">${a.emoji}</div><div class="modal-body"><span class="tag">${a.category}</span><h2 style="margin-top:10px">${a.title}</h2><p>${a.description}</p><div class="modal-stats"><span>◷ ${a.date} · ${a.time}</span><span>¥${a.cost.toLocaleString()}</span></div><p style="margin-top:14px">⌖ ${a.location}<br>◎ ${a.attendees} participants · Hosted by ${a.organizer}<br>★ ${a.rating} participant rating</p><div class="modal-actions"><button class="outline-button" data-save="${a.id}">${saved.has(a.id)?"♥ Saved":"♡ Save idea"}</button><button class="${joined.has(a.id) ? "leave-button" : "primary-button"}" data-join="${a.id}">
+  ${joined.has(a.id) ? "Leave activity" : "Join activity →"}
+</button></div></div>`;$("#modal").classList.add("open")}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-save]");if(s){e.stopPropagation();save(s.dataset.save);if($("#modal").classList.contains("open"))openDetail(s.dataset.save)}const d=e.target.closest("[data-detail]");if(d)openDetail(d.dataset.detail);const j=e.target.closest("[data-join]");
+if(j){
+  const activityId = j.dataset.join;
+
+  if(joined.has(activityId)){
+    joined.delete(activityId);
+    localStorage.setItem("meetsync-joined", JSON.stringify([...joined]));
+    $("#modal").classList.remove("open");
+    renderAll();
+    toast("You have left this activity.");
+  } else {
+    joined.add(activityId);
+    localStorage.setItem("meetsync-joined", JSON.stringify([...joined]));
+    $("#modal").classList.remove("open");
+    renderAll();
+    toast("You have successfully joined this activity!");
+  }
+}const p=e.target.closest("[data-category]");if(p){currentFilter=p.dataset.category;setFilterButtons();navigate("explore");renderExplore()}const point=e.target.closest("[data-activity]");if(point){$$(".plot-point").forEach(x=>x.classList.remove("selected"));point.classList.add("selected");openDetail(point.dataset.activity)}});
 $("#modal-close").onclick=()=>$("#modal").classList.remove("open");$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))$("#modal").classList.remove("open")});
 function setFilterButtons(){$$("#category-filters .filter-chip").forEach(b=>b.classList.toggle("selected",b.dataset.filter===currentFilter))}
 $("#category-filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;currentFilter=b.dataset.filter;setFilterButtons();renderExplore()});
